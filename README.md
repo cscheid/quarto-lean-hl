@@ -131,8 +131,9 @@ cd example/lean-project && lake exe cache get && lake build quarto-lean-hl
 cd .. && q2 add .. --dir . && q2 render doc.qmd
 ```
 
-## Credits
+## License
 
-`lean/Main.lean` adapts the import, elaboration and highlighting pipeline of
-SubVerso's `ExtractModule.lean`, Copyright (c) 2023-2024 Lean FRO LLC,
-released under the Apache 2.0 license.
+MIT (see `LICENSE`), except for `lean/Main.lean`, which is licensed under the
+Apache License 2.0 (see `lean/LICENSE-APACHE`). That file adapts the import,
+elaboration and highlighting pipeline of SubVerso's `ExtractModule.lean`,
+Copyright (c) 2023-2024 Lean FRO LLC, licensed under the Apache License 2.0.

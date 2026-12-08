@@ -15,10 +15,15 @@ Prints one JSON object on stdout:
 Capture names are the standard tree-sitter ones that Quarto 2's highlighting
 palettes color (keyword, function, type, variable, operator, ...).
 
-The import/elaborate/highlight pipeline in `run` is adapted from SubVerso's
-`ExtractModule.lean` (https://github.com/leanprover/subverso), Copyright (c)
-2023-2024 Lean FRO LLC, released under the Apache 2.0 license. It reads a file
-path instead of a module name.
+Licensing: this file is licensed under the Apache License, Version 2.0 (see
+LICENSE-APACHE in this directory), unlike the rest of the repository, which is
+MIT. The import/elaborate/highlight pipeline in `run` is adapted from
+SubVerso's `ExtractModule.lean` (https://github.com/leanprover/subverso),
+Copyright (c) 2023-2024 Lean FRO LLC, licensed under the Apache License,
+Version 2.0. Changes from the original, Copyright (c) 2026 Carlos Scheidegger:
+it reads a file path instead of a module name, drops the module-extraction
+options and timing report, and converts SubVerso's highlighted code into
+byte-offset spans with tree-sitter capture names (everything outside `run`).
 -/
 import SubVerso.Compat
 import SubVerso.Module
