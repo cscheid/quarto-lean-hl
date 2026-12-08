@@ -1,0 +1,7 @@
+title: Lean highlighting from Lean
+author: Carlos Scheidegger
+version: 0.1.0
+quarto-required: ">=2.0.0"
+contributes:
+  filters:
+    - lean-hl.lua

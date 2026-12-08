@@ -1,0 +1,49 @@
+---
+title: "Lean highlighting from Lean"
+filters:
+  - lean-hl
+lean-hl:
+  project: lean-project
+  show-errors: true
+---
+
+Every `lean` block below is elaborated by Lean, in order, as one file. The
+first block's `import` and `open`s apply to the rest.
+
+```lean
+import Mathlib
+
+open scoped Topology
+open MeasureTheory
+
+variable {E : Type*} [SeminormedAddCommGroup E]
+```
+
+The triangle inequality, in Mathlib's norm notation:
+
+```lean
+/-- The norm of a sum is at most the sum of the norms. -/
+example (a b : E) : ‖a + b‖ ≤ ‖a‖ + ‖b‖ := norm_add_le a b
+```
+
+A notation of our own, defined here and used in the next block. No static
+grammar could know about it:
+
+```lean
+notation "⟪" x ", " y "⟫" => x + y
+```
+
+```lean
+example (x y : ℕ) : ⟪x, y⟫ = ⟪y, x⟫ := Nat.add_comm x y
+
+example (f : ℝ → ℝ) (μ : Measure ℝ) : ∫ x, f x ∂μ = ∫ y, f y ∂μ := rfl
+
+example : ∀ᶠ x in 𝓝[≠] (0 : ℝ), x ≠ 0 := self_mem_nhdsWithin
+
+theorem double_sum (n : ℕ) : ∑ i ∈ Finset.range (n + 1), 2 * i = n * (n + 1) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Finset.sum_range_succ, ih]
+    ring
+```

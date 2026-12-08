@@ -1,0 +1,5 @@
+.lake/
+example/*.html
+example/*_files/
+example/.quarto/
+example/_extensions/

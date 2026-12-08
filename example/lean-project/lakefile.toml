@@ -1,0 +1,18 @@
+# The Lake project the example document's Lean code is elaborated in.
+# A real project requires quartoleanhl from git instead of by path:
+#
+#   [[require]]
+#   name = "quartoleanhl"
+#   git = "https://github.com/cscheid/quarto-lean-hl"
+#   rev = "main"
+#   subDir = "lean"
+name = "example"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "master"
+
+[[require]]
+name = "quartoleanhl"
+path = "../../lean"

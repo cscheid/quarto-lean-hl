@@ -1,0 +1,13 @@
+name = "quartoleanhl"
+defaultTargets = ["quarto-lean-hl"]
+
+[[require]]
+name = "subverso"
+git = "https://github.com/leanprover/subverso"
+rev = "main"
+
+[[lean_exe]]
+name = "quarto-lean-hl"
+root = "Main"
+# Imported modules (e.g. Mathlib's elaborators) run in the interpreter.
+supportInterpreter = true
